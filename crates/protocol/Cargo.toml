@@ -1,0 +1,8 @@
+[package]
+name = "project-x-protocol"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+serde.workspace = true
+[lints]
+workspace = true

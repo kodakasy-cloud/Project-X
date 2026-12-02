@@ -1,0 +1,8 @@
+[package]
+name = "project-x-client-core"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+project-x-protocol = { path = "../protocol" }
+[lints]
+workspace = true

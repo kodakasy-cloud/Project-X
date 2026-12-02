@@ -1,0 +1,6 @@
+CREATE TABLE character_positions (
+    account_id BIGINT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+    x REAL NOT NULL CHECK (x BETWEEN 10 AND 1270),
+    y REAL NOT NULL CHECK (y BETWEEN 10 AND 886),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
