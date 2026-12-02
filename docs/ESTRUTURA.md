@@ -181,7 +181,7 @@ Project X/
 | `docs/ESTADO_ATUAL.md` | Estado real, pendências e dívida técnica. |
 | `docs/ESTRUTURA.md` | Este catálogo de caminhos. |
 | `docs/HANDOFF.md` | Resumo de entrega e retomada atual. |
-| `docs/ORGANIZACAO_CHATS.md` | Divisão de seis chats, workflow, prompt e handoff. |
+| `docs/ORGANIZACAO_CHATS.md` | Divisão de três departamentos, workflow, prompt e handoff. |
 | `docs/REGRAS.md` | Regras existentes e futuras, explicitamente diferenciadas. |
 | `docs/ROADMAP.md` | Fases, prioridades e critérios de aceite. |
 | `docs/TAREFAS.md` | Quadro operacional e dependências. |
@@ -195,3 +195,7 @@ Project X/
 - `game-core/src/world.rs`, `simulation.rs`, `movement.rs` passaram a módulos de pasta. `persistence/src/lib.rs` mantém o tipo público, consultas foram para repositórios. `protocol/src/lib.rs` reexporta contratos separados.
 - Removidos do pacote os BAT/PS1 duplicados e notas antigas; nenhuma alteração na base de dados.
 - Novo arquivo JS? Atualize `server/src/http/assets.rs`, diagnóstico de estrutura se essencial, e o teste de regressão; não crie uma rota insegura de acesso ao disco.
+
+## Responsabilidade operacional
+
+01: documentação; 02: servidor, crates de domínio/protocolo/persistência/segurança/launcher, migrations, content, tools, infrastructure (quando existir) e BAT; 03: client e client-core. Tests e benchmarks por domínio. Esta divisão não implica criação de diretórios novos.

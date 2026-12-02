@@ -65,3 +65,7 @@ Os scripts são arquivos separados no repositório e concatenados em ordem por `
 | 0004_account_roles.sql | role player/admin em accounts |
 
 As quatro migrações estão preservadas byte a byte. Nunca editar migração aplicada. Não registrar senha, cookie, token ou URL com credenciais. SQLx executa migrações ao conectar, não no diagnóstico simples do Launcher. Não publicar HTTP sem TLS, revisão de cookies, rate limit por identidade/IP, política de senhas, observabilidade e testes de carga/segurança.
+
+## Governança
+
+A arquitetura técnica permanece inalterada na PX-DOC-001. Departamento 01 coordena contratos e integração; 02 mantém servidor e domínio; 03 mantém apresentação. Ver ORGANIZACAO_CHATS.md. A homologação local não implica prontidão pública.

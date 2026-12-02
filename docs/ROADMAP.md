@@ -2,7 +2,7 @@
 
 Não avançar só porque um ZIP foi gerado. Cada etapa precisa de código, validação, documentação e critérios de aceite. Versões abaixo são rótulos de planejamento; a revisão V0.1.0.1 mantém a versão Cargo 0.1.0.
 
-## Fundação concluída na base, refatoração em validação
+## Fundação homologada localmente em 02/12/2026
 
 | Versão | Escopo |
 |---|---|
@@ -11,9 +11,9 @@ Não avançar só porque um ZIP foi gerado. Cada etapa precisa de código, valid
 | 0.0.6–0.0.6.1 | Simulation Core e Launcher Guard |
 | 0.0.7–0.0.9 | Entity Core, World/Movement, Multiplayer |
 | 0.1.0 | Persistência de posição, autosave, shutdown e melhorias de controle/ADM |
-| **0.1.0.1** | Reorganização geral e documentação. Aguardando validação |
+| **0.1.0.1** | Reorganização geral e documentação. Homologada localmente |
 
-## Fase 2 — RPG Core
+## Fase 2 — RPG Core (próxima etapa: planejamento de 0.1.1)
 
 | Versão | Entrega | Critério de aceite principal |
 |---|---|---|

@@ -1,6 +1,6 @@
-# ESTADO ATUAL — V0.1.0.1 (candidato a validação)
+# ESTADO ATUAL — V0.1.0.1 (homologada para desenvolvimento local)
 
-Última revisão documental: 2026-12-02. Base reconstruída dos pacotes entregues, sem acesso às alterações manuais do computador. A V0.1.0 anterior passou pelo Launcher e testes Rust no Windows; o usuário confirmou que a movimentação voltou a funcionar após a correção de network.rs. Movement Polish foi entregue depois, sem confirmação separada de fluidez. Esta reorganização é uma nova entrega, ainda não validada no Windows.
+Última revisão documental: 2026-12-02. Base reconstruída dos pacotes entregues, sem acesso às alterações manuais do computador. A V0.1.0 anterior passou pelo Launcher e testes Rust no Windows; o usuário confirmou que a movimentação voltou a funcionar após a correção de network.rs. Movement Polish foi entregue depois, sem confirmação separada de fluidez. A refatoração foi validada no Windows em 02/12/2026: 34 testes Rust, diagnóstico 6/6 e 10 categorias funcionais aprovadas pelo proprietário. Commit exato não informado.
 
 | Área | Estado |
 |---|---|
@@ -12,8 +12,8 @@
 | Canvas, HUD, Ping/FPS, zoom e controles | Preservados; scripts divididos |
 | Persistência de posição, autosave, shutdown | Implementados na base; consultas reorganizadas |
 | Teste JS com DOM/WebSocket simulados | Executado nesta revisão, aprovado |
-| Testes Rust | 33 anteriores preservados + 1 novo de rotas/assets; execução pendente |
-| PostgreSQL real, navegador real, BAT Windows | Validação da revisão pendente |
+| Testes Rust | 34/34 aprovados no Windows |
+| PostgreSQL real, navegador real, BAT Windows | Inicialização e conexão SQL aprovadas; homologação funcional 10/10 relatada |
 | Character Core e demais sistemas de RPG | Não implementados |
 
 ## Dívida técnica restante
@@ -27,6 +27,4 @@
 
 ## Próximo passo
 
-1. Aprovar checklist em VALIDACAO.md no Windows, principalmente rotas de assets, movimento, colisões, duas contas, persistência, shutdown.
-2. Registrar resultados reais aqui e na sessão de trabalho. Corrigir falhas sem introduzir gameplay novo.
-3. Se aprovado, iniciar V0.1.1 Character Core conforme ROADMAP.md. Definir as regras de criação antes de mudar schema.
+PX-DOC-001 concluída documentalmente; aplicar os arquivos no repositório local. Planejar V0.1.1 Character Core (identidade, criação/seleção, migração não destrutiva de posição). Nenhuma implementação autorizada nesta versão futura. Ver ROADMAP.md e TAREFAS.md.

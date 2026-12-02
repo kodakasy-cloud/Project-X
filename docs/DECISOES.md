@@ -18,8 +18,12 @@ Uma decisão aceita deve registrar data, contexto, escolha, alternativas, conseq
 | ADR-012 | 2026-12-02: documentação canônica e chats por domínio | Reduzir perda de contexto e conflitos; revisão e integração central |
 | ADR-013 | V0.1.0.1 como rótulo documental, Cargo 0.1.0 | Cargo usa SemVer de três componentes; reservar 0.1.1 para Character Core |
 
-ADR-009 a 013 são escolhas desta entrega, a confirmar após validação. Nenhuma delas autoriza mudanças de gameplay sem aprovação.
+ADR-009 a 013 aceitas no escopo da homologação local em 02/12/2026; ADR-012 refinada pela ADR-014 abaixo. Nenhuma delas autoriza mudanças de gameplay sem aprovação.
 
 ## Modelo para nova decisão
 
 ID / data / status (proposta, aceita, substituída) / contexto / decisão / alternativas / impactos / testes / arquivos e dependências afetados.
+
+## ADR-014 — Três departamentos
+
+Data: 2026-12-02. Status: aceita pelo proprietário (PX-DOC-001). Contexto: reduzir coordenação entre seis chats. Decisão: 01 Principal, 02 Backend, 03 Frontend; QA por domínio com integração central. Alternativa: manter seis especialistas, rejeitada neste estágio por custo de coordenação. Impacto: apenas organização documental, sem mudanças técnicas. Validação: revisão de consistência dos documentos; aplicação local ainda a cargo do proprietário. Ver ORGANIZACAO_CHATS.md.

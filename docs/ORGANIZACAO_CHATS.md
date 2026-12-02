@@ -1,33 +1,28 @@
-# ORGANIZAÇÃO DOS CHATS — workflow oficial
+# ORGANIZAÇÃO DE CHATS — três departamentos oficiais
 
-## Recomendação: 6 chats ativos, não um chat por arquivo
+Vigente desde 02/12/2026 (PX-DOC-001). Substitui a organização anterior de seis chats; não muda a arquitetura técnica.
 
-Use um único repositório como fonte de verdade. Se usar um Projeto no ChatGPT, reúna as conversas nesse projeto quando disponível; ainda assim não dependa de memória automática nem de acesso de um chat às mensagens de outro. Cada tarefa começa com a versão/commit atual e arquivos relevantes. Todos os chats usam a mesma documentação versionada. Não carregue logs, target ou credenciais.
+| Departamento | Responsabilidade | Limites |
+|---|---|---|
+| 01 — Principal | Planejamento, arquitetura, integração, roadmap, docs/, README.md, AGENTS.md, CHANGELOG.md | Pode ler tudo; não assume implementação dos especialistas automaticamente |
+| 02 — Backend | server/, crates/game-core/, crates/protocol/, crates/persistence/, crates/security/, crates/launcher/, migrations/, content/, tools/, infrastructure/ e BAT; testes de servidor | Não modifica interface, HUD, sprites, câmera ou renderização unilateralmente |
+| 03 — Frontend | client/, crates/client-core/, gráficos, HUD, câmera, controles, rede cliente, testes visuais | Não altera autoridade, SQL, autenticação ou contratos unilateralmente |
 
-| Chat | Nome sugerido | Responsabilidade / propriedade principal | Não alterar sozinho |
-|---|---|---|---|
-| 01 | PROJETO X · Coordenação & Arquitetura | docs/, README, roadmap, decisões, integração, review de contratos, release e prioridades | Não implementar tudo simultaneamente; consolidar propostas dos outros |
-| 02 | PROJETO X · Game Core & Gameplay | crates/game-core/, regras e conteúdo de gameplay, entidades, atributos, progressão, combate e mundo | API, esquema SQL, interface, dependências sem coordenação |
-| 03 | PROJETO X · Server & Multiplayer | server/, protocolo em crates/protocol/, ticks, rede, snapshots, autenticação HTTP em coordenação com 05 | Fórmulas de gameplay, layout, migrações sem coordenação |
-| 04 | PROJETO X · Client & Interface | client/, crates/client-core/ quando necessário, mapa visual, HUD, controles, câmera, performance visual | Posição autoritativa, regras reais de jogo, protocolo unilateral |
-| 05 | PROJETO X · Data & Security | crates/persistence/, crates/security/, migrations/, contas e autorização com 03 | Apagar dados, editar migrações aplicadas, mudar contrato sem coordenação |
-| 06 | PROJETO X · Launcher, QA & Performance | crates/launcher/, tools/, BAT, tests/, benchmarks/, infraestrutura local, testes de integração e diagnósticos | Desativar proteções, alterar lógica dos outros módulos sem revisão |
+Tests/ e benchmarks/ têm dono conforme domínio; infraestrutura futura não implica diretório existente. QA é responsabilidade dos especialistas com integração pelo 01. Contratos pertencem ao Backend, mas mudanças precisam de coordenação e revisão do Frontend.
 
-Ao crescer, criar um chat 07 de Conteúdo & Game Design para mapas, NPCs, criaturas, itens, economia e balancing. Por enquanto a coordenação e Chat 02 dividem essa tarefa. Não criar chats extras enquanto a divisão atual for suficiente. O dono de uma área coordena, não tem exclusividade de leitura.
+## Fluxo de trabalho
 
-## Fluxo de trabalho para cada tarefa
-
-1. **Coordenação:** abrir uma tarefa com ID (ex.: PX-011-01), objetivo, critérios de aceite, escopo e responsável. Registrar em TAREFAS.md.
-2. **Implementação:** enviar o briefing de CONTEXTO_CHAT.md, regras e arquitetura relevantes, estado atual e arquivos reais do módulo. A IA lê o código, lista alterações e riscos, implementa/testa. Uma tarefa por conversa ou por rodada.
-3. **Dependências:** se um contrato, migração ou módulo de outro chat precisar mudar, solicitar decisão ao chat 01. Não criar duas soluções concorrentes. Mudanças transversais têm ordem definida: contrato/DB quando necessário → server/game-core → client → QA → integração.
-4. **Teste:** QA revisa o diff e valida com comandos apropriados; quem executa no Windows registra resultado real. O chat de implementação não deve declarar testes que não executou.
-5. **Integração:** aplicar o patch na branch/base certa, revisar conflitos, testar, atualizar ESTADO_ATUAL, ROADMAP quando necessário, DECISOES se houve escolha relevante, e CHANGELOG. Gerar um novo commit/tag somente após aprovação.
+1. Principal define objetivo, regras, departamento, arquivos, ordem, prompt e critérios de aceite; registra tarefa e dependências.
+2. Proprietário autoriza implementação. Envia aos especialistas a base real, docs relevantes e tarefa; chats não se comunicam automaticamente.
+3. Backend trabalha contrato/DB/domínio/servidor quando necessário; Frontend integra após contrato estável. Alterações puramente visuais podem ir diretamente ao 03. Não modificar área alheia sem aprovação.
+4. Cada departamento executa testes pertinentes e entrega handoff com resultados reais, limitações, arquivos e impactos. Proprietário executa validação Windows quando necessário.
+5. Principal revisa integração, consolida docs, registra aceite e encaminha próxima etapa. Commit/tag somente mediante aprovação.
 
 ## Git e controle de versões
 
 Repositório local (ou remoto privado se desejar). Não versionar `.env`, logs, target, backups SQL ou senhas. Trabalhar em uma branch por tarefa (ex.: `feat/PX-011-01-character-schema`). Se não usar Git, manter ZIPs numerados e uma pasta base única, mas não sobrescrever patches de áreas distintas sem revisão. Usar Git é preferível.
 
-Não é necessário criar seis cópias permanentes do jogo. Cada chat recebe uma cópia somente dos arquivos necessários, mas a versão oficial permanece no mesmo repositório. Em trabalhos simultâneos, usar branches independentes e integração central.
+Não é necessário criar três cópias permanentes do jogo. Cada chat recebe uma cópia somente dos arquivos necessários, mas a versão oficial permanece no mesmo repositório. Em trabalhos simultâneos, usar branches independentes e integração central.
 
 ## Quando o chat ficar longo ou limitado
 
@@ -42,7 +37,7 @@ Antes de trocar, pedir ao chat a ficha de handoff abaixo. Salvar a ficha em `doc
 ```markdown
 # PX-XXX — título
 Base (versão/commit):
-Chat responsável:
+Departamento responsável:
 Objetivo e critérios de aceite:
 Estado: proposta / em implementação / bloqueado / validado
 Arquivos lidos:
@@ -57,4 +52,4 @@ Próximo passo objetivo:
 
 ## Regra de ouro
 
-O chat não é o repositório. A fonte de verdade é o código atual e os documentos versionados. O chat 01 integra; cada chat especialista executa tarefas limitadas. Não confiar em lembrança de conversas como prova de implementação.
+O chat não é o repositório. A fonte de verdade é o código atual e os documentos versionados. O Departamento 01 integra; cada departamento especialista executa tarefas limitadas. Não confiar em lembrança de conversas como prova de implementação.
